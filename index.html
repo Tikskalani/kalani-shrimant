@@ -334,7 +334,7 @@ const IMG = {"hero_p":"assets/f335cb2c71ec.jpg","hero_l":"assets/182862450d42.jp
 const MOVE = [[0, 0, .34, 1.02, 1.12, 0, .02], [14, 0, .4, 1.0, 1.1, 0, 0], [23.5, .24, .04, 1.1, 1.02, .02, 0], [32.5, 0, .28, 1.02, 1.1, -.02, .01], [41.5, .3, .06, 1.12, 1.03, 0, -.02], [50.5, 0, .14, 1.02, 1.07, 0, 0]];
 const XF = 1.5, TOTAL = 58;
 const VS = "attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}";
-const FS = "precision mediump float;varying vec2 v;uniform sampler2D T,D;uniform vec2 S,W,O;uniform float P,Z,A;void main(){vec2 uv=(v-.5)*S/Z+.5+O;float d=texture2D(D,uv).r;vec2 u=.5+(uv-.5)/(1.+P*d)+W*(d-.5);d=texture2D(D,u).r;u=.5+(uv-.5)/(1.+P*d)+W*(d-.5);gl_FragColor=vec4(texture2D(T,clamp(u,0.,1.)).rgb,A);}";
+const FS = "precision mediump float;varying vec2 v;uniform sampler2D T,D;uniform vec2 S,W,O;uniform float P,Z,A;void main(){vec2 uv=(v-.5)*S/Z+.5+O;vec2 u=.5+(uv-.5)/(1.+P*.5)+W*.15;gl_FragColor=vec4(texture2D(T,clamp(u,0.,1.)).rgb,A);}";
 const isLand = () => stage.clientWidth / stage.clientHeight > 1.05;
 let gl = null, U = {}, TEX = [], glOK = false, curSfx = "";
 const loadImg = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
