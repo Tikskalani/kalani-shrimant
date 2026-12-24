@@ -276,7 +276,7 @@ body.rm .decor,body.rm #petals,body.rm .hint{display:none}
 </footer>
 
 <button id="music" type="button" aria-pressed="false" aria-label="Play music" hidden><i></i><i></i><i></i><i></i></button>
-<audio id="score" src="assets/412a8e203605.mp3" loop preload="auto"></audio>
+<audio id="score" src="assets/3a1e556467ba.mp3" loop preload="auto"></audio>
 
 <script>
 (() => {
@@ -290,7 +290,8 @@ if (reduce) document.body.classList.add("rm");
 const audio = $("#score"), mbtn = $("#music"), gate = $("#gate");
 document.body.classList.add("locked");
 function setMusic(on) {
-  if (on) { audio.volume = 0; audio.play().then(() => { let v = 0; const t = setInterval(() => { v = Math.min(.65, v + .05); audio.volume = v; if (v >= .65) clearInterval(t); }, 120); }).catch(() => setMusic(false)); }
+  clearInterval(setMusic.t);
+  if (on) { audio.volume = .3; audio.play().then(() => { let v = .3; setMusic.t = setInterval(() => { v = Math.min(1, v + .1); audio.volume = v; if (v >= 1) clearInterval(setMusic.t); }, 100); }).catch(() => setMusic(false)); }
   else audio.pause();
   mbtn.setAttribute("aria-pressed", String(on)); mbtn.setAttribute("aria-label", on ? "Pause music" : "Play music");
 }
